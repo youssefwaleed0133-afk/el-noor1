@@ -1,0 +1,3593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة النور | أكبر مكتبة للكتب الإسلامية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a472a;
+            --secondary-color: #2ecc71;
+            --accent-color: #d4af37;
+            --light-color: #f8f9fa;
+            --dark-color: #1e1e1e;
+            --women-color: #9b59b6;
+            --quran-color: #3498db;
+            --student-color: #e67e22;
+            --hadith-color: #e74c3c;
+            --history-color: #16a085;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .navbar-brand {
+            font-family: 'Scheherazade New', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(26, 71, 42, 0.9), rgba(26, 71, 42, 0.8)), url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .page-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        
+        .women-header {
+            background: linear-gradient(to right, var(--women-color), #8e44ad);
+        }
+        
+        .quran-header {
+            background: linear-gradient(to right, var(--quran-color), #2980b9);
+        }
+        
+        .student-header {
+            background: linear-gradient(to right, var(--student-color), #d35400);
+        }
+        
+        .hadith-header {
+            background: linear-gradient(to right, var(--hadith-color), #c0392b);
+        }
+        
+        .category-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .category-card .card-header {
+            color: white;
+            font-weight: bold;
+            border: none;
+            padding: 15px;
+        }
+        
+        .category-card.aqeeda .card-header { background-color: var(--primary-color); }
+        .category-card.fiqh .card-header { background-color: #2c3e50; }
+        .category-card.women .card-header { background-color: var(--women-color); }
+        .category-card.quran .card-header { background-color: var(--quran-color); }
+        .category-card.student .card-header { background-color: var(--student-color); }
+        .category-card.hadith .card-header { background-color: var(--hadith-color); }
+        .category-card.history .card-header { background-color: var(--history-color); }
+        
+        .book-card {
+            border: 1px solid #eaeaea;
+            border-radius: 10px;
+            transition: all 0.3s;
+            height: 100%;
+            position: relative;
+        }
+        
+        .book-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .book-card img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        
+        .scholar-badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .women-badge { background-color: var(--women-color); }
+        .quran-badge { background-color: var(--quran-color); }
+        .student-badge { background-color: var(--student-color); }
+        .hadith-badge { background-color: var(--hadith-color); }
+        .history-badge { background-color: var(--history-color); }
+        
+        .price-tag {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .price-tag::after {
+            content: " ج.م";
+        }
+        
+        .discount-badge {
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1;
+        }
+        
+        .new-badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+        }
+        
+        .istighfar-section {
+            background-color: #f0f7f2;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-right: 5px solid var(--secondary-color);
+        }
+        
+        .counter-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0d3a1f;
+            border-color: #0d3a1f;
+        }
+        
+        .btn-women {
+            background-color: var(--women-color);
+            border-color: var(--women-color);
+            color: white;
+        }
+        
+        .btn-women:hover {
+            background-color: #8e44ad;
+            border-color: #8e44ad;
+        }
+        
+        .btn-quran {
+            background-color: var(--quran-color);
+            border-color: var(--quran-color);
+            color: white;
+        }
+        
+        .btn-quran:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        
+        .btn-student {
+            background-color: var(--student-color);
+            border-color: var(--student-color);
+            color: white;
+        }
+        
+        .btn-student:hover {
+            background-color: #d35400;
+            border-color: #d35400;
+        }
+        
+        .btn-hadith {
+            background-color: var(--hadith-color);
+            border-color: var(--hadith-color);
+            color: white;
+        }
+        
+        .btn-hadith:hover {
+            background-color: #c0392b;
+            border-color: #c0392b;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .admin-panel {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+        }
+        
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        
+        .cart-total {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .user-level {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-right: 5px solid var(--secondary-color);
+        }
+        
+        .level-badge {
+            font-size: 1rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .level-badge.beginner { background-color: #2ecc71; }
+        .level-badge.intermediate { background-color: #3498db; }
+        .level-badge.advanced { background-color: #9b59b6; }
+        .level-badge.scholar { background-color: #e67e22; }
+        
+        .progress-level {
+            height: 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+            background-color: #ecf0f1;
+            overflow: hidden;
+        }
+        
+        .progress-level .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .women-section {
+            background-color: #f9f0ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-right: 5px solid var(--women-color);
+        }
+        
+        .quran-section {
+            background-color: #ebf5fb;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-right: 5px solid var(--quran-color);
+        }
+        
+        .student-section {
+            background-color: #fef9e7;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-right: 5px solid var(--student-color);
+        }
+        
+        .hadith-section {
+            background-color: #fdedec;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-right: 5px solid var(--hadith-color);
+        }
+        
+        .statistics-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .statistics-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .statistics-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .statistics-card .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .statistics-card .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .pagination {
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .book-details-modal .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+        
+        .search-highlight {
+            background-color: #fff9c4;
+            padding: 2px;
+            border-radius: 3px;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .loading-spinner.active {
+            display: block;
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 15px;
+            margin-bottom: 10px;
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .toast.success {
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .toast.error {
+            border-right: 4px solid #e74c3c;
+        }
+        
+        .toast.warning {
+            border-right: 4px solid #f39c12;
+        }
+        
+        .toast i {
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+        
+        .toast.success i { color: var(--secondary-color); }
+        .toast.error i { color: #e74c3c; }
+        .toast.warning i { color: #f39c12; }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .counter-circle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .statistics-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" data-page="home">
+                <i class="fas fa-book-quran me-2"></i>مكتبة النور
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="books">الكتب</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="categories">التصنيفات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="women">قسم النساء</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="quran">حفظة القرآن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="student">طالب العلم</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="hadith">الحديث النبوي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="scholars">العلماء</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="istighfar">الاستغفار للخصم</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="#" data-page="cart">
+                            <i class="fas fa-shopping-cart"></i> سلة الشراء
+                            <span class="badge bg-primary" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="admin" id="adminLink">لوحة التحكم</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-user"></i> تسجيل الدخول
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- إشعارات -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <!-- الصفحة الرئيسية -->
+        <div id="home" class="page active">
+            <!-- قسم البطل -->
+            <section class="hero-section">
+                <div class="container">
+                    <h1 class="display-4 mb-4">كنوز من العلم الشرعي بين يديك</h1>
+                    <p class="lead mb-4">أكبر مكتبة للكتب الدينية المتكاملة مع أكثر من 80 كتابًا في مختلف العلوم الشرعية</p>
+                    <a href="#" class="btn btn-secondary btn-lg me-2" data-page="books">تصفح الكتب</a>
+                    <a href="#" class="btn btn-outline-light btn-lg me-2" data-page="women">قسم النساء</a>
+                    <a href="#" class="btn btn-outline-light btn-lg" data-page="istighfar">احصل على خصم بالاستغفار</a>
+                </div>
+            </section>
+
+            <!-- إحصائيات الموقع -->
+            <section class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="text-center mb-5" style="color: var(--primary-color);">إحصائيات مكتبة النور</h2>
+                    <div class="row text-center">
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="statistics-card">
+                                <i class="fas fa-book" style="color: var(--primary-color);"></i>
+                                <div class="stat-number" id="totalBooksCount">0</div>
+                                <div class="stat-label">كتاب متاح</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="statistics-card">
+                                <i class="fas fa-users" style="color: var(--quran-color);"></i>
+                                <div class="stat-number" id="totalScholarsCount">0</div>
+                                <div class="stat-label">عالم ومؤلف</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="statistics-card">
+                                <i class="fas fa-shopping-cart" style="color: var(--secondary-color);"></i>
+                                <div class="stat-number" id="totalSalesCount">0</div>
+                                <div class="stat-label">طلب مكتمل</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="statistics-card">
+                                <i class="fas fa-star" style="color: var(--accent-color);"></i>
+                                <div class="stat-number" id="totalDiscounts">0</div>
+                                <div class="stat-label">خصم مُقدم</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم التصنيفات الرئيسية -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="text-center mb-5" style="color: var(--primary-color);">تصفح حسب التصنيف</h2>
+                    <div class="row g-4">
+                        <div class="col-md-3 col-6">
+                            <div class="category-card aqeeda">
+                                <div class="card-header">
+                                    <i class="fas fa-star-and-crescent me-2"></i> العقيدة
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">كتب التوحيد والعقيدة الصحيحة وفق منهج السلف</p>
+                                    <span class="badge bg-primary" id="aqeedaCount">0 كتاب</span>
+                                    <a href="#" class="btn btn-primary mt-2 w-100" data-page="categories">استعرض</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="category-card fiqh">
+                                <div class="card-header">
+                                    <i class="fas fa-balance-scale-right me-2"></i> الفقه
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">كتب الفقه المذهبي والمقارن وأصول الفقه</p>
+                                    <span class="badge bg-primary" id="fiqhCount">0 كتاب</span>
+                                    <a href="#" class="btn btn-primary mt-2 w-100" data-page="categories">استعرض</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="category-card women">
+                                <div class="card-header">
+                                    <i class="fas fa-female me-2"></i> قسم النساء
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">كتب ومحاضرات خاصة بالمرأة المسلمة</p>
+                                    <span class="badge bg-primary" id="womenCount">0 كتاب</span>
+                                    <a href="#" class="btn btn-women mt-2 w-100" data-page="women">استعرض</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="category-card quran">
+                                <div class="card-header">
+                                    <i class="fas fa-book-quran me-2"></i> القرآن الكريم
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">تفاسير وعلوم القرآن وحفظة القرآن</p>
+                                    <span class="badge bg-primary" id="quranCount">0 كتاب</span>
+                                    <a href="#" class="btn btn-quran mt-2 w-100" data-page="quran">استعرض</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الكتب المميزة -->
+            <section class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="text-center mb-5" style="color: var(--primary-color);">كتب مميزة</h2>
+                    <div class="loading-spinner" id="featuredBooksLoading">
+                        <i class="fas fa-spinner fa-spin fa-3x mb-3" style="color: var(--primary-color);"></i>
+                        <p>جاري تحميل الكتب المميزة...</p>
+                    </div>
+                    <div class="row g-4" id="featuredBooks">
+                        <!-- الكتب المميزة سيتم تحميلها بواسطة JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- صفحة جميع الكتب -->
+        <div id="books" class="page">
+            <div class="page-header">
+                <div class="container">
+                    <h1 class="display-5 mb-3">جميع الكتب</h1>
+                    <p class="lead">تصفح مكتبتنا الكاملة من الكتب الدينية الفاخرة</p>
+                </div>
+            </div>
+            
+            <div class="container py-5">
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" id="searchBooks" placeholder="ابحث عن كتاب...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="filterCategory">
+                            <option value="">جميع التصنيفات</option>
+                            <option value="عقيدة">عقيدة</option>
+                            <option value="فقه">فقه</option>
+                            <option value="حديث">حديث</option>
+                            <option value="تفسير">تفسير</option>
+                            <option value="سيرة">سيرة</option>
+                            <option value="نساء">نساء</option>
+                            <option value="قرآن">قرآن</option>
+                            <option value="أخلاق">أخلاق</option>
+                            <option value="تاريخ">تاريخ</option>
+                            <option value="لغة">لغة</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="filterLevel">
+                            <option value="">جميع المستويات</option>
+                            <option value="مبتدئ">مبتدئ</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="متقدم">متقدم</option>
+                            <option value="عالم">عالم</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="filterPrice">
+                            <option value="">جميع الأسعار</option>
+                            <option value="0-50">حتى 50 ج.م</option>
+                            <option value="50-100">50 - 100 ج.م</option>
+                            <option value="100-200">100 - 200 ج.م</option>
+                            <option value="200-500">200 - 500 ج.م</option>
+                            <option value="500+">أكثر من 500 ج.م</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- في قسم حفظة القرآن -->
+<div class="col-md-6">
+    <h4 class="mb-3"><i class="fas fa-quran me-2"></i> تسجيل حافظ قرآن</h4>
+    <form id="hafizForm">
+        <div class="mb-3">
+            <label for="hafizName" class="form-label">اسم الحافظ</label>
+            <input type="text" class="form-control" id="hafizName" required>
+        </div>
+        <div class="mb-3">
+            <label for="hafizCertificate" class="form-label">رقم الشهادة أو الإفادة</label>
+            <input type="text" class="form-control" id="hafizCertificate" required>
+        </div>
+        <div class="mb-3">
+            <label for="hafizDate" class="form-label">تاريخ إتمام الحفظ</label>
+            <input type="date" class="form-control" id="hafizDate" required>
+        </div>
+        <button type="submit" class="btn btn-quran w-100">تقديم طلب التسجيل</button>
+        <small class="text-muted d-block mt-2">سيتم مراجعة طلبك من الإدارة خلال 24-48 ساعة</small>
+    </form>
+</div>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="filterDiscount">
+                            <label class="form-check-label" for="filterDiscount">العروض والخصومات فقط</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="filterNew">
+                            <label class="form-check-label" for="filterNew">الكتب الجديدة فقط</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <select class="form-select d-inline-block w-auto" id="sortBooks">
+                            <option value="newest">الأحدث أولاً</option>
+                            <option value="oldest">الأقدم أولاً</option>
+                            <option value="price-low">السعر: منخفض إلى مرتفع</option>
+                            <option value="price-high">السعر: مرتفع إلى منخفض</option>
+                            <option value="popular">الأكثر مبيعاً</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="loading-spinner" id="allBooksLoading">
+                    <i class="fas fa-spinner fa-spin fa-3x mb-3" style="color: var(--primary-color);"></i>
+                    <p>جاري تحميل الكتب...</p>
+                </div>
+                
+                <div class="row g-4" id="allBooks">
+                    <!-- جميع الكتب سيتم تحميلها بواسطة JavaScript -->
+                </div>
+                
+                <nav aria-label="تصفح الكتب">
+                    <ul class="pagination" id="pagination">
+                        <!-- سيتم إضافة أرقام الصفحات ديناميكيًا -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- صفحات أخرى (يتم تحميلها ديناميكيًا بواسطة JavaScript) -->
+        <div id="categories" class="page"></div>
+        <div id="women" class="page"></div>
+        <div id="quran" class="page"></div>
+        <div id="student" class="page"></div>
+        <div id="hadith" class="page"></div>
+        <div id="scholars" class="page"></div>
+        <div id="istighfar" class="page"></div>
+        <div id="cart" class="page"></div>
+        <div id="admin" class="page"></div>
+    </div>
+
+    <!-- نافذة عرض تفاصيل الكتاب -->
+    <div class="modal fade book-details-modal" id="bookDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookDetailTitle">تفاصيل الكتاب</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="bookDetailContent">
+                    <!-- محتوى تفاصيل الكتاب -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدخول -->
+<!-- في نافذة تسجيل الدخول -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">تسجيل الدخول / إنشاء حساب</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" id="loginTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#loginTab">
+                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#registerTab">
+                            <i class="fas fa-user-plus me-2"></i>إنشاء حساب
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="tab-content mt-3">
+                    <!-- تسجيل الدخول -->
+                    <div class="tab-pane fade show active" id="loginTab">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="loginEmail" class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="loginEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginPassword" class="form-label">كلمة المرور</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">تذكرني</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">تسجيل الدخول</button>
+                            <div class="text-center mt-3">
+                                <a href="#" class="text-decoration-none">نسيت كلمة المرور؟</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- إنشاء حساب -->
+                    <div class="tab-pane fade" id="registerTab">
+                        <form id="registerForm">
+                            <div class="mb-3">
+                                <label for="registerName" class="form-label">الاسم الكامل</label>
+                                <input type="text" class="form-control" id="registerName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registerEmail" class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="registerEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registerPassword" class="form-label">كلمة المرور</label>
+                                <input type="password" class="form-control" id="registerPassword" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registerConfirmPassword" class="form-label">تأكيد كلمة المرور</label>
+                                <input type="password" class="form-control" id="registerConfirmPassword" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registerType" class="form-label">نوع العضوية</label>
+                                <select class="form-select" id="registerType">
+                                    <option value="user">مستخدم عادي</option>
+                                    <option value="hafiz">حافظ قرآن</option>
+                                    <option value="student">طالب علم</option>
+                                </select>
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    يمكنك تحديث نوع العضوية لاحقاً من إعدادات الحساب
+                                </small>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">إنشاء حساب</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">مكتبة النور</h5>
+                    <p>مكتبة متخصصة في بيع الكتب الدينية المتكاملة مع تقديم شروحات علمية مدمجة وأقسام خاصة بالنساء وحفظة القرآن وطالب العلم.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none" data-page="home">الرئيسية</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-page="books">الكتب</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-page="women">قسم النساء</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-page="quran">حفظة القرآن</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-page="student">طالب العلم</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-page="istighfar">الاستغفار للخصم</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">اتصل بنا</h5>
+                    <p><i class="fas fa-envelope me-2"></i> info@noor-library.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +20 123 456 789</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 مكتبة النور. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ========== قاعدة بيانات محلية (IndexedDB) ==========
+        class Database {
+            constructor() {
+                this.db = null;
+                this.initDB();
+            }
+            
+            async initDB() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open('NoorLibraryDB', 1);
+                    
+                    request.onerror = (event) => {
+                        console.error('فشل فتح قاعدة البيانات:', event);
+                        reject(event);
+                    };
+                    
+                    request.onsuccess = (event) => {
+                        this.db = event.target.result;
+                        console.log('تم فتح قاعدة البيانات بنجاح');
+                        resolve(this.db);
+                    };
+                    
+                    request.onupgradeneeded = (event) => {
+                        const db = event.target.result;
+                        
+                        // جدول الكتب
+                        if (!db.objectStoreNames.contains('books')) {
+                            const booksStore = db.createObjectStore('books', { keyPath: 'id', autoIncrement: true });
+                            booksStore.createIndex('category', 'category', { unique: false });
+                            booksStore.createIndex('level', 'level', { unique: false });
+                            booksStore.createIndex('author', 'author', { unique: false });
+                            booksStore.createIndex('price', 'price', { unique: false });
+                        }
+                        
+                        // جدول الطلبات
+                        if (!db.objectStoreNames.contains('orders')) {
+                            const ordersStore = db.createObjectStore('orders', { keyPath: 'id', autoIncrement: true });
+                            ordersStore.createIndex('userId', 'userId', { unique: false });
+                            ordersStore.createIndex('status', 'status', { unique: false });
+                            ordersStore.createIndex('date', 'date', { unique: false });
+                        }
+                        
+                        // جدول المستخدمين
+                        if (!db.objectStoreNames.contains('users')) {
+                            const usersStore = db.createObjectStore('users', { keyPath: 'id', autoIncrement: true });
+                            usersStore.createIndex('email', 'email', { unique: true });
+                            usersStore.createIndex('type', 'type', { unique: false });
+                        }
+                        
+                        // جدول الإحصائيات
+                        if (!db.objectStoreNames.contains('statistics')) {
+                            const statsStore = db.createObjectStore('statistics', { keyPath: 'id' });
+                        }
+                        
+                        console.log('تم إنشاء قاعدة البيانات بنجاح');
+                    };
+                });
+            }
+            
+            async addBook(book) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['books'], 'readwrite');
+                    const store = transaction.objectStore('books');
+                    const request = store.add(book);
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async getAllBooks() {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['books'], 'readonly');
+                    const store = transaction.objectStore('books');
+                    const request = store.getAll();
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async getBooksByCategory(category) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['books'], 'readonly');
+                    const store = transaction.objectStore('books');
+                    const index = store.index('category');
+                    const request = index.getAll(category);
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async updateBookStock(bookId, quantity) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['books'], 'readwrite');
+                    const store = transaction.objectStore('books');
+                    const request = store.get(bookId);
+                    
+                    request.onsuccess = () => {
+                        const book = request.result;
+                        if (book) {
+                            book.stock -= quantity;
+                            if (book.stock < 0) book.stock = 0;
+                            
+                            const updateRequest = store.put(book);
+                            updateRequest.onsuccess = () => resolve(book);
+                            updateRequest.onerror = () => reject(updateRequest.error);
+                        } else {
+                            reject(new Error('الكتاب غير موجود'));
+                        }
+                    };
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async addOrder(order) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['orders'], 'readwrite');
+                    const store = transaction.objectStore('orders');
+                    const request = store.add(order);
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async getAllOrders() {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['orders'], 'readonly');
+                    const store = transaction.objectStore('orders');
+                    const request = store.getAll();
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async addUser(user) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['users'], 'readwrite');
+                    const store = transaction.objectStore('users');
+                    const request = store.add(user);
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async getUserByEmail(email) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['users'], 'readonly');
+                    const store = transaction.objectStore('users');
+                    const index = store.index('email');
+                    const request = index.get(email);
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async updateStatistics(stats) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['statistics'], 'readwrite');
+                    const store = transaction.objectStore('statistics');
+                    const request = store.put(stats);
+                    
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+            
+            async getStatistics() {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['statistics'], 'readonly');
+                    const store = transaction.objectStore('statistics');
+                    const request = store.get('main');
+                    
+                    request.onsuccess = () => resolve(request.result || {
+                        id: 'main',
+                        totalBooks: 0,
+                        totalOrders: 0,
+                        totalRevenue: 0,
+                        totalDiscounts: 0
+                    });
+                    request.onerror = () => reject(request.error);
+                });
+            }
+        }
+
+        // ========== إدارة الموقع ==========
+        class LibraryManager {
+            constructor() {
+                this.db = new Database();
+                this.currentUser = null;
+                this.cart = [];
+                this.currentDiscount = 0;
+                this.istighfarCounter = 0;
+                this.booksPerPage = 12;
+                this.currentPage = 1;
+                
+                // إعدادات الموقع
+                this.settings = {
+                    shippingCost: 50,
+                    freeShippingThreshold: 500,
+                    hafizDiscount: 20,
+                    beginnerDiscount: 5,
+                    intermediateDiscount: 10,
+                    advancedDiscount: 15,
+                    scholarDiscount: 20
+                };
+                
+                this.init();
+            }
+            
+            async init() {
+                try {
+                    await this.db.initDB();
+                    await this.seedDatabase();
+                    this.loadCart();
+                    this.setupEventListeners();
+                    this.updateStatistics();
+                    this.showToast('تم تحميل الموقع بنجاح', 'success');
+                } catch (error) {
+                    console.error('خطأ في تهيئة الموقع:', error);
+                    this.showToast('حدث خطأ في تحميل الموقع', 'error');
+                }
+            }
+            
+            async seedDatabase() {
+                // التحقق مما إذا كانت قاعدة البيانات فارغة
+                const books = await this.db.getAllBooks();
+                if (books.length === 0) {
+                    await this.addSampleBooks();
+                    await this.addSampleUsers();
+                    await this.addSampleStatistics();
+                }
+            }
+            
+            async addSampleBooks() {
+                const books = this.getSampleBooks();
+                for (const book of books) {
+                    await this.db.addBook(book);
+                }
+                console.log('تم إضافة الكتب العينة بنجاح');
+            }
+            
+            getSampleBooks() {
+                return [
+                    // كتب العقيدة (10 كتب)
+                    {
+                        id: 1,
+                        title: "العقيدة الواسطية",
+                        author: "ابن تيمية",
+                        category: "عقيدة",
+                        level: "متوسط",
+                        price: 120,
+                        originalPrice: 130,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "رسالة في عقيدة أهل السنة والجماعة كتبها شيخ الإسلام ابن تيمية بناء على طلب من قاضٍ من واسط. تعتبر من أهم الكتب في بيان عقيدة السلف.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 15,
+                        sold: 45,
+                        isNew: true,
+                        rating: 4.8
+                    },
+                    {
+                        id: 2,
+                        title: "كتاب التوحيد",
+                        author: "محمد بن عبد الوهاب",
+                        category: "عقيدة",
+                        level: "مبتدئ",
+                        price: 80,
+                        originalPrice: 85,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "من أهم الكتب في بيان التوحيد وتفصيل أقسامه، مع ذكر نواقض التوحيد، من تأليف الشيخ محمد بن عبد الوهاب.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 25,
+                        sold: 120,
+                        isNew: false,
+                        rating: 4.9
+                    },
+                    {
+                        id: 3,
+                        title: "القواعد المثلى",
+                        author: "ابن عثيمين",
+                        category: "عقيدة",
+                        level: "متوسط",
+                        price: 95,
+                        originalPrice: 100,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "رسالة في صفات الله وأسمائه الحسنى، للشيخ محمد بن صالح العثيمين.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 18,
+                        sold: 78,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 4,
+                        title: "شرح العقيدة الطحاوية",
+                        author: "ابن أبي العز الحنفي",
+                        category: "عقيدة",
+                        level: "متقدم",
+                        price: 180,
+                        originalPrice: 200,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "شرح عقيدة الإمام الطحاوي التي تعتبر من أنفس ما كتب في عقيدة أهل السنة والجماعة.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 8,
+                        sold: 32,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 5,
+                        title: "العقيدة الإسلامية",
+                        author: "سيد سابق",
+                        category: "عقيدة",
+                        level: "مبتدئ",
+                        price: 65,
+                        originalPrice: 70,
+                        discount: 7,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "كتاب في العقيدة الإسلامية بأسلوب سهل ومبسط يناسب المبتدئين.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 30,
+                        sold: 95,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    {
+                        id: 6,
+                        title: "الإيمان",
+                        author: "ابن تيمية",
+                        category: "عقيدة",
+                        level: "متقدم",
+                        price: 150,
+                        originalPrice: 160,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في بيان حقيقة الإيمان وزيادته ونقصانه عند أهل السنة والجماعة.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 12,
+                        sold: 42,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    {
+                        id: 7,
+                        title: "أصول الإيمان",
+                        author: "محمد بن عبد الوهاب",
+                        category: "عقيدة",
+                        level: "مبتدئ",
+                        price: 70,
+                        originalPrice: 75,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب مختصر في أصول الإيمان الستة بأسلوب سهل ومبسط.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 22,
+                        sold: 88,
+                        isNew: true,
+                        rating: 4.4
+                    },
+                    {
+                        id: 8,
+                        title: "شرح لمعة الاعتقاد",
+                        author: "ابن عثيمين",
+                        category: "عقيدة",
+                        level: "متوسط",
+                        price: 110,
+                        originalPrice: 120,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "شرح كتاب لمعة الاعتقاد لابن قدامة المقدسي، للشيخ محمد بن صالح العثيمين.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 14,
+                        sold: 56,
+                        isNew: false,
+                        rating: 4.7
+                    },
+                    {
+                        id: 9,
+                        title: "العقيدة الصحيحة",
+                        author: "ابن باز",
+                        category: "عقيدة",
+                        level: "مبتدئ",
+                        price: 85,
+                        originalPrice: 90,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في العقيدة الصحيحة بأسلوب واضح وسهل، للشيخ عبد العزيز بن باز.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 20,
+                        sold: 75,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 10,
+                        title: "تسهيل العقيدة الإسلامية",
+                        author: "عبد الله الجار الله",
+                        category: "عقيدة",
+                        level: "مبتدئ",
+                        price: 75,
+                        originalPrice: 80,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في تبسيط العقيدة الإسلامية للمبتدئين وطلاب العلم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 25,
+                        sold: 90,
+                        isNew: false,
+                        rating: 4.3
+                    },
+                    
+                    // كتب الفقه (10 كتب)
+                    {
+                        id: 11,
+                        title: "الفقه الميسر",
+                        author: "مجموعة من العلماء",
+                        category: "فقه",
+                        level: "مبتدئ",
+                        price: 90,
+                        originalPrice: 100,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في الفقه الميسر بأسلوب سهل يناسب المبتدئين، يتناول أحكام العبادات والمعاملات.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 35,
+                        sold: 150,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 12,
+                        title: "منهاج المسلم",
+                        author: "أبو بكر الجزائري",
+                        category: "فقه",
+                        level: "متوسط",
+                        price: 130,
+                        originalPrice: 140,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب جامع في العقيدة والأخلاق والآداب والعبادات والمعاملات.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 22,
+                        sold: 98,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    {
+                        id: 13,
+                        title: "زاد المستقنع",
+                        author: "الحجاوي",
+                        category: "فقه",
+                        level: "متوسط",
+                        price: 95,
+                        originalPrice: 105,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "متن في الفقه الحنبلي، مختصر من كتاب المقنع لابن قدامة.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 18,
+                        sold: 65,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 14,
+                        title: "الروض المربع",
+                        author: "البهوتي",
+                        category: "فقه",
+                        level: "متقدم",
+                        price: 160,
+                        originalPrice: 180,
+                        discount: 11,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "شرح لكتاب زاد المستقنع، من أهم كتب الفقه الحنبلي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 10,
+                        sold: 32,
+                        isNew: false,
+                        rating: 4.7
+                    },
+                    {
+                        id: 15,
+                        title: "المغني",
+                        author: "ابن قدامة",
+                        category: "فقه",
+                        level: "عالم",
+                        price: 450,
+                        originalPrice: 500,
+                        discount: 10,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "أكبر موسوعة فقهية في المذهب الحنبلي، للإمام موفق الدين ابن قدامة.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 5,
+                        sold: 15,
+                        isNew: false,
+                        rating: 4.9
+                    },
+                    {
+                        id: 16,
+                        title: "الفقه على المذاهب الأربعة",
+                        author: "عبد الرحمن الجزيري",
+                        category: "فقه",
+                        level: "متقدم",
+                        price: 280,
+                        originalPrice: 300,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في الفقه المقارن بين المذاهب الأربعة.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 8,
+                        sold: 25,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    {
+                        id: 17,
+                        title: "الملخص الفقهي",
+                        author: "صالح الفوزان",
+                        category: "فقه",
+                        level: "متوسط",
+                        price: 120,
+                        originalPrice: 130,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "ملخص في الفقه الإسلامي بأسلوب معاصر، للشيخ صالح الفوزان.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 15,
+                        sold: 48,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 18,
+                        title: "فقه السنة",
+                        author: "سيد سابق",
+                        category: "فقه",
+                        level: "متوسط",
+                        price: 140,
+                        originalPrice: 150,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في الفقه الإسلامي مع الاستدلال من الكتاب والسنة.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 12,
+                        sold: 42,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 19,
+                        title: "أصول الفقه",
+                        author: "الخضري",
+                        category: "فقه",
+                        level: "متقدم",
+                        price: 110,
+                        originalPrice: 120,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في أصول الفقه الإسلامي بأسلوب سهل وواضح.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 10,
+                        sold: 28,
+                        isNew: false,
+                        rating: 4.4
+                    },
+                    {
+                        id: 20,
+                        title: "الفقه الواضح",
+                        author: "محمد بكر إسماعيل",
+                        category: "فقه",
+                        level: "مبتدئ",
+                        price: 85,
+                        originalPrice: 95,
+                        discount: 11,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في الفقه الإسلامي بأسلوب واضح وسهل للمبتدئين.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 20,
+                        sold: 75,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    
+                    // كتب الحديث (10 كتب)
+                    {
+                        id: 21,
+                        title: "رياض الصالحين",
+                        author: "النووي",
+                        category: "حديث",
+                        level: "مبتدئ",
+                        price: 95,
+                        originalPrice: 100,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "من أشهر كتب الحديث النبوي، جمع فيه الإمام النووي أحاديث في الترغيب والترهيب والأخلاق والآداب.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 40,
+                        sold: 200,
+                        isNew: false,
+                        rating: 4.9
+                    },
+                    {
+                        id: 22,
+                        title: "الأربعون النووية",
+                        author: "النووي",
+                        category: "حديث",
+                        level: "مبتدئ",
+                        price: 60,
+                        originalPrice: 65,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "مجموعة من اثنين وأربعين حديثاً نبويّاً شريفاً، جمعها الإمام النووي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 35,
+                        sold: 180,
+                        isNew: true,
+                        rating: 4.8
+                    },
+                    {
+                        id: 23,
+                        title: "بلوغ المرام",
+                        author: "ابن حجر",
+                        category: "حديث",
+                        level: "متوسط",
+                        price: 110,
+                        originalPrice: 120,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في أحاديث الأحكام، جمعه الحافظ ابن حجر العسقلاني.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 25,
+                        sold: 95,
+                        isNew: false,
+                        rating: 4.7
+                    },
+                    {
+                        id: 24,
+                        title: "عمدة الأحكام",
+                        author: "عبد الغني المقدسي",
+                        category: "حديث",
+                        level: "متوسط",
+                        price: 85,
+                        originalPrice: 90,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "مجموعة من أحاديث الأحكام التي اتفق عليها البخاري ومسلم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 30,
+                        sold: 120,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 25,
+                        title: "صحيح البخاري",
+                        author: "البخاري",
+                        category: "حديث",
+                        level: "عالم",
+                        price: 350,
+                        originalPrice: 400,
+                        discount: 13,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "أصح كتاب بعد كتاب الله تعالى، جمعه الإمام محمد بن إسماعيل البخاري.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 15,
+                        sold: 45,
+                        isNew: false,
+                        rating: 5.0
+                    },
+                    {
+                        id: 26,
+                        title: "صحيح مسلم",
+                        author: "مسلم",
+                        category: "حديث",
+                        level: "عالم",
+                        price: 320,
+                        originalPrice: 350,
+                        discount: 9,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "ثاني أصح كتاب بعد صحيح البخاري، جمعه الإمام مسلم بن الحجاج.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 12,
+                        sold: 38,
+                        isNew: false,
+                        rating: 4.9
+                    },
+                    {
+                        id: 27,
+                        title: "سنن الترمذي",
+                        author: "الترمذي",
+                        category: "حديث",
+                        level: "متقدم",
+                        price: 180,
+                        originalPrice: 200,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أحد كتب السنن الستة، للإمام أبي عيسى الترمذي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 10,
+                        sold: 28,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 28,
+                        title: "سنن أبي داود",
+                        author: "أبو داود",
+                        category: "حديث",
+                        level: "متقدم",
+                        price: 170,
+                        originalPrice: 190,
+                        discount: 11,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أحد كتب السنن الستة، للإمام أبي داود السجستاني.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 8,
+                        sold: 22,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 29,
+                        title: "سنن النسائي",
+                        author: "النسائي",
+                        category: "حديث",
+                        level: "متقدم",
+                        price: 165,
+                        originalPrice: 180,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أحد كتب السنن الستة، للإمام أحمد بن شعيب النسائي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 9,
+                        sold: 25,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 30,
+                        title: "سنن ابن ماجه",
+                        author: "ابن ماجه",
+                        category: "حديث",
+                        level: "متقدم",
+                        price: 160,
+                        originalPrice: 175,
+                        discount: 9,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أحد كتب السنن الستة، للإمام محمد بن ماجه القزويني.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 7,
+                        sold: 20,
+                        isNew: false,
+                        rating: 4.5
+                    },
+                    
+                    // كتب التفسير (10 كتب)
+                    {
+                        id: 31,
+                        title: "تفسير ابن كثير",
+                        author: "ابن كثير",
+                        category: "تفسير",
+                        level: "متقدم",
+                        price: 280,
+                        originalPrice: 300,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "من أشهر تفاسير القرآن الكريم المعتمدة على التفسير بالمأثور.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 10,
+                        sold: 35,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    {
+                        id: 32,
+                        title: "تفسير السعدي",
+                        author: "السعدي",
+                        category: "تفسير",
+                        level: "متوسط",
+                        price: 190,
+                        originalPrice: 210,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "تفسير ميسر بأسلوب سهل وواضح، للشيخ عبد الرحمن السعدي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 15,
+                        sold: 48,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 33,
+                        title: "تفسير الطبري",
+                        author: "الطبري",
+                        category: "تفسير",
+                        level: "عالم",
+                        price: 450,
+                        originalPrice: 500,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أقدم وأشهر تفسير للقرآن الكريم، للإمام محمد بن جرير الطبري.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 6,
+                        sold: 18,
+                        isNew: false,
+                        rating: 4.9
+                    },
+                    {
+                        id: 34,
+                        title: "تفسير القرطبي",
+                        author: "القرطبي",
+                        category: "تفسير",
+                        level: "عالم",
+                        price: 420,
+                        originalPrice: 450,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "تفسير جامع لأحكام القرآن، للإمام أبي عبد الله القرطبي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 5,
+                        sold: 15,
+                        isNew: true,
+                        rating: 4.8
+                    },
+                    {
+                        id: 35,
+                        title: "تفسير البغوي",
+                        author: "البغوي",
+                        category: "تفسير",
+                        level: "متقدم",
+                        price: 220,
+                        originalPrice: 240,
+                        discount: 8,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "تفسير معتمد على المأثور، للإمام الحسين البغوي.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 8,
+                        sold: 22,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 36,
+                        title: "تفسير ابن عطية",
+                        author: "ابن عطية",
+                        category: "تفسير",
+                        level: "متقدم",
+                        price: 240,
+                        originalPrice: 260,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "تفسير المحرر الوجيز في تفسير الكتاب العزيز، لابن عطية.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 7,
+                        sold: 20,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    {
+                        id: 37,
+                        title: "تفسير الشوكاني",
+                        author: "الشوكاني",
+                        category: "تفسير",
+                        level: "عالم",
+                        price: 380,
+                        originalPrice: 400,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "فتح القدير الجامع بين فني الرواية والدراية من علم التفسير.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 6,
+                        sold: 16,
+                        isNew: false,
+                        rating: 4.7
+                    },
+                    {
+                        id: 38,
+                        title: "تفسير المنار",
+                        author: "رشيد رضا",
+                        category: "تفسير",
+                        level: "متقدم",
+                        price: 210,
+                        originalPrice: 230,
+                        discount: 9,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "تفسير القرآن الكريم للإمام محمد رشيد رضا.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 9,
+                        sold: 25,
+                        isNew: true,
+                        rating: 4.4
+                    },
+                    {
+                        id: 39,
+                        title: "تفسير الظلال",
+                        author: "سيد قطب",
+                        category: "تفسير",
+                        level: "متقدم",
+                        price: 260,
+                        originalPrice: 280,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "في ظلال القرآن، تفسير أدبي اجتماعي للقرآن الكريم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 11,
+                        sold: 32,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 40,
+                        title: "التفسير الميسر",
+                        author: "مجموعة من العلماء",
+                        category: "تفسير",
+                        level: "مبتدئ",
+                        price: 120,
+                        originalPrice: 130,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "تفسير ميسر للقرآن الكريم بأسلوب سهل وواضح.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 25,
+                        sold: 85,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    
+                    // كتب قسم النساء (10 كتب)
+                    {
+                        id: 41,
+                        title: "فقه النساء",
+                        author: "أم سلمة",
+                        category: "نساء",
+                        level: "متوسط",
+                        price: 95,
+                        originalPrice: 100,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب شامل في الفقه الإسلامي المتعلق بالمرأة المسلمة في العبادات والمعاملات.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 20,
+                        sold: 65,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 42,
+                        title: "المرأة في الإسلام",
+                        author: "عائشة الشنا",
+                        category: "نساء",
+                        level: "مبتدئ",
+                        price: 75,
+                        originalPrice: 80,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب يشرح مكانة المرأة في الإسلام وحقوقها وواجباتها.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 25,
+                        sold: 90,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 43,
+                        title: "تربية البنات في الإسلام",
+                        author: "محمد إسماعيل",
+                        category: "نساء",
+                        level: "متوسط",
+                        price: 85,
+                        originalPrice: 90,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "دليل شامل لتربية البنات وفق المنهج الإسلامي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 18,
+                        sold: 55,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    {
+                        id: 44,
+                        title: "الزوجة الصالحة",
+                        author: "سارة أحمد",
+                        category: "نساء",
+                        level: "مبتدئ",
+                        price: 70,
+                        originalPrice: 75,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب عن صفات الزوجة الصالحة وكيفية تحقيق السعادة الزوجية.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 22,
+                        sold: 78,
+                        isNew: false,
+                        rating: 4.4
+                    },
+                    {
+                        id: 45,
+                        title: "أمومة وطفولة",
+                        author: "فاطمة الزهراء",
+                        category: "نساء",
+                        level: "مبتدئ",
+                        price: 80,
+                        originalPrice: 85,
+                        discount: 6,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "مرشد للأم المسلمة في تربية الأطفال والعناية بهم.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 20,
+                        sold: 62,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 46,
+                        title: "المرأة الداعية",
+                        author: "خديجة محمد",
+                        category: "نساء",
+                        level: "متوسط",
+                        price: 90,
+                        originalPrice: 95,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "دليل للمرأة المسلمة في مجال الدعوة إلى الله.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 15,
+                        sold: 42,
+                        isNew: false,
+                        rating: 4.5
+                    },
+                    {
+                        id: 47,
+                        title: "الحجاب والعفة",
+                        author: "نورة عبد الله",
+                        category: "نساء",
+                        level: "مبتدئ",
+                        price: 65,
+                        originalPrice: 70,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب عن أهمية الحجاب والعفة في حياة المرأة المسلمة.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 28,
+                        sold: 95,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 48,
+                        title: "المرأة والعمل",
+                        author: "ريم أحمد",
+                        category: "نساء",
+                        level: "متوسط",
+                        price: 85,
+                        originalPrice: 90,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "ضوابط عمل المرأة في الإسلام وحقوقها وواجباتها.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 17,
+                        sold: 48,
+                        isNew: false,
+                        rating: 4.4
+                    },
+                    {
+                        id: 49,
+                        title: "سيرة الصحابيات",
+                        author: "عائشة محمد",
+                        category: "نساء",
+                        level: "مبتدئ",
+                        price: 95,
+                        originalPrice: 100,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "قصص الصحابيات رضي الله عنهن وأخلاقهن العالية.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 22,
+                        sold: 68,
+                        isNew: true,
+                        rating: 4.8
+                    },
+                    {
+                        id: 50,
+                        title: "المرأة والعبادات",
+                        author: "أم عبد الله",
+                        category: "نساء",
+                        level: "متوسط",
+                        price: 75,
+                        originalPrice: 80,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب يشرح أحكام العبادات الخاصة بالمرأة المسلمة.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 20,
+                        sold: 58,
+                        isNew: false,
+                        rating: 4.5
+                    },
+                    
+                    // كتب السيرة والتاريخ (10 كتب)
+                    {
+                        id: 51,
+                        title: "الرحيق المختوم",
+                        author: "المباركفوري",
+                        category: "سيرة",
+                        level: "متوسط",
+                        price: 110,
+                        originalPrice: 120,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أفضل كتاب في السيرة النبوية بأسلوب رائع وشامل.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 25,
+                        sold: 88,
+                        isNew: true,
+                        rating: 4.9
+                    },
+                    {
+                        id: 52,
+                        title: "زاد المعاد",
+                        author: "ابن القيم",
+                        category: "سيرة",
+                        level: "متقدم",
+                        price: 180,
+                        originalPrice: 200,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في هدي خير العباد صلى الله عليه وسلم، من تأليف الإمام ابن القيم الجوزية.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 12,
+                        sold: 35,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    {
+                        id: 53,
+                        title: "سيرة ابن هشام",
+                        author: "ابن هشام",
+                        category: "سيرة",
+                        level: "متقدم",
+                        price: 160,
+                        originalPrice: 180,
+                        discount: 11,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أشهر كتاب في السيرة النبوية، اختصره ابن هشام من سيرة ابن إسحاق.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 10,
+                        sold: 28,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 54,
+                        title: "تاريخ الخلفاء",
+                        author: "السيوطي",
+                        category: "تاريخ",
+                        level: "متوسط",
+                        price: 95,
+                        originalPrice: 105,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في تاريخ الخلفاء الراشدين ومن بعدهم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 15,
+                        sold: 42,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 55,
+                        title: "البداية والنهاية",
+                        author: "ابن كثير",
+                        category: "تاريخ",
+                        level: "عالم",
+                        price: 380,
+                        originalPrice: 400,
+                        discount: 5,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "موسوعة تاريخية ضخمة، تبدأ بخلق السماوات والأرض وتنتهي باليوم الآخر.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 8,
+                        sold: 22,
+                        isNew: false,
+                        rating: 4.9
+                    },
+                    {
+                        id: 56,
+                        title: "العواصم من القواصم",
+                        author: "ابن العربي",
+                        category: "تاريخ",
+                        level: "متقدم",
+                        price: 120,
+                        originalPrice: 130,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في تاريخ الفتن والصراعات في الأمة الإسلامية.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 12,
+                        sold: 32,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    {
+                        id: 57,
+                        title: "سيرة الصحابة",
+                        author: "عبد الرحمن رأفت",
+                        category: "سيرة",
+                        level: "متوسط",
+                        price: 130,
+                        originalPrice: 140,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "سيرة الصحابة رضي الله عنهم وأخلاقهم وأعمالهم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 18,
+                        sold: 52,
+                        isNew: false,
+                        rating: 4.7
+                    },
+                    {
+                        id: 58,
+                        title: "تاريخ الدولة الإسلامية",
+                        author: "علي الصلابي",
+                        category: "تاريخ",
+                        level: "متوسط",
+                        price: 140,
+                        originalPrice: 150,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "سلسلة تاريخية شاملة للدولة الإسلامية عبر العصور.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 14,
+                        sold: 38,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 59,
+                        title: "صور من حياة الصحابة",
+                        author: "عبد الرحمن البناء",
+                        category: "سيرة",
+                        level: "مبتدئ",
+                        price: 90,
+                        originalPrice: 100,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "قصص مؤثرة من حياة الصحابة رضي الله عنهم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 22,
+                        sold: 75,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    {
+                        id: 60,
+                        title: "تاريخ المدينة المنورة",
+                        author: "علي حافظ",
+                        category: "تاريخ",
+                        level: "متوسط",
+                        price: 110,
+                        originalPrice: 120,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب شامل في تاريخ المدينة المنورة وحضارتها.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 16,
+                        sold: 42,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    
+                    // كتب الأخلاق والتربية (10 كتب)
+                    {
+                        id: 61,
+                        title: "مختصر منهاج القاصدين",
+                        author: "ابن قدامة",
+                        category: "أخلاق",
+                        level: "متوسط",
+                        price: 95,
+                        originalPrice: 100,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في التربية والأخلاق والسلوك الإسلامي.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 25,
+                        sold: 85,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 62,
+                        title: "الإحياء",
+                        author: "الغزالي",
+                        category: "أخلاق",
+                        level: "متقدم",
+                        price: 220,
+                        originalPrice: 250,
+                        discount: 12,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "إحياء علوم الدين، أشهر كتب الإمام الغزالي في التصوف والأخلاق.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 8,
+                        sold: 25,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    {
+                        id: 63,
+                        title: "رياض الصالحين",
+                        author: "النووي",
+                        category: "أخلاق",
+                        level: "مبتدئ",
+                        price: 95,
+                        originalPrice: 100,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في الأخلاق والآداب الإسلامية من أحاديث النبي صلى الله عليه وسلم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 30,
+                        sold: 120,
+                        isNew: true,
+                        rating: 4.9
+                    },
+                    {
+                        id: 64,
+                        title: "الأخلاق الإسلامية",
+                        author: "عبد الرحمن حبنكة",
+                        category: "أخلاق",
+                        level: "متوسط",
+                        price: 85,
+                        originalPrice: 90,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب شامل في الأخلاق الإسلامية وأسسها ومصادرها.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 20,
+                        sold: 65,
+                        isNew: false,
+                        rating: 4.6
+                    },
+                    {
+                        id: 65,
+                        title: "التربية الإسلامية",
+                        author: "محمد قطب",
+                        category: "أخلاق",
+                        level: "متوسط",
+                        price: 110,
+                        originalPrice: 120,
+                        discount: 8,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "كتاب في أسس التربية الإسلامية ومنهجها.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 15,
+                        sold: 42,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    {
+                        id: 66,
+                        title: "تهذيب الأخلاق",
+                        author: "ابن مسكويه",
+                        category: "أخلاق",
+                        level: "متقدم",
+                        price: 130,
+                        originalPrice: 140,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في فلسفة الأخلاق وتطوير الذات من منظور إسلامي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 10,
+                        sold: 28,
+                        isNew: false,
+                        rating: 4.4
+                    },
+                    {
+                        id: 67,
+                        title: "الأخلاق والسلوك",
+                        author: "محمد الغزالي",
+                        category: "أخلاق",
+                        level: "متوسط",
+                        price: 95,
+                        originalPrice: 100,
+                        discount: 5,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في تهذيب الأخلاق وتقويم السلوك الإسلامي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 18,
+                        sold: 52,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 68,
+                        title: "مكارم الأخلاق",
+                        author: "الخرائطي",
+                        category: "أخلاق",
+                        level: "متوسط",
+                        price: 105,
+                        originalPrice: 115,
+                        discount: 9,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في الأخلاق الحميدة والصفات الحسنة في الإسلام.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 12,
+                        sold: 35,
+                        isNew: false,
+                        rating: 4.5
+                    },
+                    {
+                        id: 69,
+                        title: "التربية النبوية",
+                        author: "عبد الكريم بكار",
+                        category: "أخلاق",
+                        level: "متوسط",
+                        price: 90,
+                        originalPrice: 100,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في منهج النبي صلى الله عليه وسلم في التربية.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 22,
+                        sold: 68,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 70,
+                        title: "الأدب المفرد",
+                        author: "البخاري",
+                        category: "أخلاق",
+                        level: "متوسط",
+                        price: 85,
+                        originalPrice: 90,
+                        discount: 6,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في الآداب الإسلامية من أحاديث النبي صلى الله عليه وسلم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 20,
+                        sold: 58,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    
+                    // كتب علوم القرآن (10 كتب)
+                    {
+                        id: 71,
+                        title: "التبصرة في علوم القرآن",
+                        author: "ابن الجوزي",
+                        category: "قرآن",
+                        level: "متوسط",
+                        price: 120,
+                        originalPrice: 130,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في علوم القرآن الكريم يشمل المكي والمدني وأسباب النزول والناسخ والمنسوخ وغيرها.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 18,
+                        sold: 45,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 72,
+                        title: "الإتقان في علوم القرآن",
+                        author: "السيوطي",
+                        category: "قرآن",
+                        level: "متقدم",
+                        price: 180,
+                        originalPrice: 200,
+                        discount: 10,
+                        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "أشهر كتاب في علوم القرآن، للإمام جلال الدين السيوطي.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 10,
+                        sold: 28,
+                        isNew: false,
+                        rating: 4.8
+                    },
+                    {
+                        id: 73,
+                        title: "مباحث في علوم القرآن",
+                        author: "صبحي صالح",
+                        category: "قرآن",
+                        level: "متوسط",
+                        price: 110,
+                        originalPrice: 120,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب شامل في علوم القرآن بأسلوب أكاديمي معاصر.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 15,
+                        sold: 38,
+                        isNew: true,
+                        rating: 4.5
+                    },
+                    {
+                        id: 74,
+                        title: "مناهل العرفان",
+                        author: "الزرقاني",
+                        category: "قرآن",
+                        level: "متقدم",
+                        price: 160,
+                        originalPrice: 180,
+                        discount: 11,
+                        image: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في علوم القرآن، للشيخ محمد عبد العظيم الزرقاني.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 12,
+                        sold: 32,
+                        isNew: false,
+                        rating: 4.7
+                    },
+                    {
+                        id: 75,
+                        title: "الميسر في علوم القرآن",
+                        author: "عبد الله الجديع",
+                        category: "قرآن",
+                        level: "مبتدئ",
+                        price: 95,
+                        originalPrice: 105,
+                        discount: 10,
+                        image: "https://m.media-amazon.com/images/I/71BGJw8bHAL._AC_UF1000,1000_QL80_.jpg",
+                        description: "كتاب ميسر في علوم القرآن الكريم للمبتدئين.",
+                        video: "https://www.youtube.com/watch?v=pBhd0_CdAN0",
+                        stock: 22,
+                        sold: 65,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 76,
+                        title: "دراسات في علوم القرآن",
+                        author: "فهد الرومي",
+                        category: "قرآن",
+                        level: "متوسط",
+                        price: 130,
+                        originalPrice: 140,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "دراسات متعمقة في علوم القرآن الكريم.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 14,
+                        sold: 35,
+                        isNew: false,
+                        rating: 4.5
+                    },
+                    {
+                        id: 77,
+                        title: "علوم القرآن",
+                        author: "مناع القطان",
+                        category: "قرآن",
+                        level: "متوسط",
+                        price: 120,
+                        originalPrice: 130,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب دراسي في علوم القرآن للمراحل الجامعية.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 16,
+                        sold: 42,
+                        isNew: true,
+                        rating: 4.6
+                    },
+                    {
+                        id: 78,
+                        title: "المدخل لدراسة القرآن",
+                        author: "محمد أبو شهبة",
+                        category: "قرآن",
+                        level: "متوسط",
+                        price: 115,
+                        originalPrice: 125,
+                        discount: 8,
+                        image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "مدخل لدراسة القرآن الكريم وعلومه.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 13,
+                        sold: 32,
+                        isNew: false,
+                        rating: 4.4
+                    },
+                    {
+                        id: 79,
+                        title: "إعجاز القرآن",
+                        author: "الباقلاني",
+                        category: "قرآن",
+                        level: "متقدم",
+                        price: 140,
+                        originalPrice: 150,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1513001900722-370f803f498d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "كتاب في إعجاز القرآن الكريم، للإمام أبي بكر الباقلاني.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 9,
+                        sold: 22,
+                        isNew: true,
+                        rating: 4.7
+                    },
+                    {
+                        id: 80,
+                        title: "مصاحف القرآن",
+                        author: "أحمد شاكر",
+                        category: "قرآن",
+                        level: "متقدم",
+                        price: 125,
+                        originalPrice: 135,
+                        discount: 7,
+                        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "دراسة في تاريخ جمع القرآن وكتابته.",
+                        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                        stock: 11,
+                        sold: 28,
+                        isNew: false,
+                        rating: 4.5
+                    }
+                ];
+            }
+            
+            async addSampleUsers() {
+                const users = [
+                    {
+                        name: "أحمد محمد",
+                        email: "admin@noorlibrary.com",
+                        password: "admin123",
+                        type: "admin",
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        name: "سارة أحمد",
+                        email: "sara@example.com",
+                        password: "sara123",
+                        type: "hafiz",
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        name: "محمد علي",
+                        email: "mohamed@example.com",
+                        password: "mohamed123",
+                        type: "student",
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                
+                for (const user of users) {
+                    await this.db.addUser(user);
+                }
+            }
+            
+            async addSampleStatistics() {
+                const stats = {
+                    id: 'main',
+                    totalBooks: 80,
+                    totalOrders: 125,
+                    totalRevenue: 28500,
+                    totalDiscounts: 3200,
+                    totalHafiz: 15,
+                    totalStudents: 42,
+                    updatedAt: new Date().toISOString()
+                };
+                
+                await this.db.updateStatistics(stats);
+            }
+            
+            setupEventListeners() {
+                // التنقل بين الصفحات
+                document.querySelectorAll('[data-page]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const pageId = link.getAttribute('data-page');
+                        this.navigateTo(pageId);
+                    });
+                });
+                
+                // تحديث الروابط النشطة
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+                
+                // البحث والتصفية
+                document.getElementById('searchBooks')?.addEventListener('input', () => this.filterBooks());
+                document.getElementById('filterCategory')?.addEventListener('change', () => this.filterBooks());
+                document.getElementById('filterLevel')?.addEventListener('change', () => this.filterBooks());
+                document.getElementById('filterPrice')?.addEventListener('change', () => this.filterBooks());
+                document.getElementById('filterDiscount')?.addEventListener('change', () => this.filterBooks());
+                document.getElementById('filterNew')?.addEventListener('change', () => this.filterBooks());
+                document.getElementById('sortBooks')?.addEventListener('change', () => this.filterBooks());
+                
+                // نظام الاستغفار
+                document.getElementById('istighfarBtn')?.addEventListener('click', () => this.incrementIstighfar());
+                document.getElementById('resetBtn')?.addEventListener('click', () => this.resetIstighfar());
+                document.getElementById('applyDiscount')?.addEventListener('click', () => this.applyDiscount());
+                document.getElementById('donateDiscount')?.addEventListener('click', () => this.donateDiscount());
+                
+                // لوحة التحكم
+                document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.loginUser();
+                });
+                
+                document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.registerUser();
+                });
+                
+                // إدارة أقسام لوحة التحكم
+                document.querySelectorAll('.list-group-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.showAdminSection(item.getAttribute('data-section'));
+                    });
+                });
+                
+                // زر إتمام الطلب
+                document.getElementById('checkoutBtn')?.addEventListener('click', () => this.checkout());
+                
+                // تحديث الإحصائيات كل 5 ثوانٍ
+                setInterval(() => this.updateStatistics(), 5000);
+                
+                // حفظ السلة عند إغلاق الصفحة
+                window.addEventListener('beforeunload', () => this.saveCart());
+            }
+            // أضف هذه الدوال داخل class LibraryManager بعد الدوال الأخرى
+
+            async navigateTo(pageId) {
+                // إخفاء جميع الصفحات
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // إظهار الصفحة المطلوبة
+                const pageElement = document.getElementById(pageId);
+                if (!pageElement.innerHTML.trim()) {
+                    await this.loadPageContent(pageId);
+                }
+                pageElement.classList.add('active');
+                
+                // التمرير إلى أعلى الصفحة
+                window.scrollTo(0, 0);
+                
+                // تحديث المحتوى بناءً على الصفحة
+                switch(pageId) {
+                    case 'home':
+                        await this.loadHomePage();
+                        break;
+                    case 'books':
+                        await this.loadBooksPage();
+                        break;
+                    case 'categories':
+                        await this.loadCategoriesPage();
+                        break;
+                    case 'women':
+                        await this.loadWomenPage();
+                        break;
+                    case 'quran':
+                        await this.loadQuranPage();
+                        break;
+                    case 'student':
+                        await this.loadStudentPage();
+                        break;
+                    case 'hadith':
+                        await this.loadHadithPage();
+                        break;
+                    case 'scholars':
+                        await this.loadScholarsPage();
+                        break;
+                    case 'istighfar':
+                        await this.loadIstighfarPage();
+                        break;
+                    case 'cart':
+                        await this.loadCartPage();
+                        break;
+                    case 'admin':
+                        await this.loadAdminPage();
+                        break;
+                }
+            }
+            
+            async loadPageContent(pageId) {
+                const pageElement = document.getElementById(pageId);
+                
+                switch(pageId) {
+                    case 'home':
+                        // الصفحة الرئيسية محملة بالفعل
+                        break;
+                    case 'books':
+                        pageElement.innerHTML = this.getBooksPageTemplate();
+                        break;
+                    case 'categories':
+                        pageElement.innerHTML = this.getCategoriesPageTemplate();
+                        break;
+                    case 'women':
+                        pageElement.innerHTML = this.getWomenPageTemplate();
+                        break;
+                    case 'quran':
+                        pageElement.innerHTML = this.getQuranPageTemplate();
+                        break;
+                    case 'student':
+                        pageElement.innerHTML = this.getStudentPageTemplate();
+                        break;
+                    case 'hadith':
+                        pageElement.innerHTML = this.getHadithPageTemplate();
+                        break;
+                    case 'scholars':
+                        pageElement.innerHTML = this.getScholarsPageTemplate();
+                        break;
+                    case 'istighfar':
+                        pageElement.innerHTML = this.getIstighfarPageTemplate();
+                        break;
+                    case 'cart':
+                        pageElement.innerHTML = this.getCartPageTemplate();
+                        break;
+                    case 'admin':
+                        pageElement.innerHTML = this.getAdminPageTemplate();
+                        break;
+                }
+            }
+            
+            getBooksPageTemplate() {
+                return `
+                    <div class="page-header">
+                        <div class="container">
+                            <h1 class="display-5 mb-3">جميع الكتب</h1>
+                            <p class="lead">تصفح مكتبتنا الكاملة من الكتب الدينية الفاخرة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="container py-5">
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" id="searchBooks" placeholder="ابحث عن كتاب...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="filterCategory">
+                                    <option value="">جميع التصنيفات</option>
+                                    <option value="عقيدة">عقيدة</option>
+                                    <option value="فقه">فقه</option>
+                                    <option value="حديث">حديث</option>
+                                    <option value="تفسير">تفسير</option>
+                                    <option value="سيرة">سيرة</option>
+                                    <option value="نساء">نساء</option>
+                                    <option value="قرآن">قرآن</option>
+                                    <option value="أخلاق">أخلاق</option>
+                                    <option value="تاريخ">تاريخ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="filterLevel">
+                                    <option value="">جميع المستويات</option>
+                                    <option value="مبتدئ">مبتدئ</option>
+                                    <option value="متوسط">متوسط</option>
+                                    <option value="متقدم">متقدم</option>
+                                    <option value="عالم">عالم</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="filterPrice">
+                                    <option value="">جميع الأسعار</option>
+                                    <option value="0-50">حتى 50 ج.م</option>
+                                    <option value="50-100">50 - 100 ج.م</option>
+                                    <option value="100-200">100 - 200 ج.م</option>
+                                    <option value="200-500">200 - 500 ج.م</option>
+                                    <option value="500+">أكثر من 500 ج.م</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="filterDiscount">
+                                    <label class="form-check-label" for="filterDiscount">العروض والخصومات فقط</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="filterNew">
+                                    <label class="form-check-label" for="filterNew">الكتب الجديدة فقط</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <select class="form-select d-inline-block w-auto" id="sortBooks">
+                                    <option value="newest">الأحدث أولاً</option>
+                                    <option value="oldest">الأقدم أولاً</option>
+                                    <option value="price-low">السعر: منخفض إلى مرتفع</option>
+                                    <option value="price-high">السعر: مرتفع إلى منخفض</option>
+                                    <option value="popular">الأكثر مبيعاً</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="loading-spinner" id="allBooksLoading">
+                            <i class="fas fa-spinner fa-spin fa-3x mb-3" style="color: var(--primary-color);"></i>
+                            <p>جاري تحميل الكتب...</p>
+                        </div>
+                        
+                        <div class="row g-4" id="allBooks">
+                            <!-- جميع الكتب سيتم تحميلها بواسطة JavaScript -->
+                        </div>
+                        
+                        <nav aria-label="تصفح الكتب">
+                            <ul class="pagination" id="pagination">
+                                <!-- سيتم إضافة أرقام الصفحات ديناميكيًا -->
+                            </ul>
+                        </nav>
+                    </div>
+                `;
+            }
+            
+            // نماذج الصفحات الأخرى...
+            
+            async loadHomePage() {
+                await this.renderFeaturedBooks();
+                await this.updateStatisticsDisplay();
+            }
+            
+            async loadBooksPage() {
+                await this.renderAllBooks();
+            }
+            
+            async renderFeaturedBooks() {
+                const container = document.getElementById('featuredBooks');
+                const loading = document.getElementById('featuredBooksLoading');
+                
+                if (loading) loading.classList.add('active');
+                
+                try {
+                    const books = await this.db.getAllBooks();
+                    const featuredBooks = books
+                        .filter(book => book.discount > 0 || book.isNew)
+                        .sort((a, b) => b.sold - a.sold)
+                        .slice(0, 8);
+                    
+                    container.innerHTML = '';
+                    
+                    featuredBooks.forEach(book => {
+                        const bookCard = this.createBookCard(book);
+                        container.innerHTML += bookCard;
+                    });
+                    
+                    this.attachBookEventListeners();
+                } catch (error) {
+                    console.error('خطأ في تحميل الكتب المميزة:', error);
+                    container.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                            <h4>حدث خطأ في تحميل الكتب</h4>
+                            <p>حاول تحديث الصفحة</p>
+                        </div>
+                    `;
+                } finally {
+                    if (loading) loading.classList.remove('active');
+                }
+            }
+            
+            async renderAllBooks() {
+                const container = document.getElementById('allBooks');
+                const loading = document.getElementById('allBooksLoading');
+                
+                if (loading) loading.classList.add('active');
+                
+                try {
+                    const allBooks = await this.db.getAllBooks();
+                    const filteredBooks = this.filterBooksList(allBooks);
+                    const paginatedBooks = this.paginateBooks(filteredBooks, this.currentPage);
+                    
+                    container.innerHTML = '';
+                    
+                    if (paginatedBooks.books.length === 0) {
+                        container.innerHTML = `
+                            <div class="col-12 text-center py-5">
+                                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                                <h4>لا توجد كتب تطابق بحثك</h4>
+                                <p>حاول استخدام معايير بحث أخرى</p>
+                            </div>
+                        `;
+                    } else {
+                        paginatedBooks.books.forEach(book => {
+                            const bookCard = this.createBookCard(book);
+                            container.innerHTML += bookCard;
+                        });
+                        
+                        this.attachBookEventListeners();
+                        this.renderPagination(paginatedBooks.totalPages);
+                    }
+                } catch (error) {
+                    console.error('خطأ في تحميل الكتب:', error);
+                    container.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                            <h4>حدث خطأ في تحميل الكتب</h4>
+                            <p>حاول تحديث الصفحة</p>
+                        </div>
+                    `;
+                } finally {
+                    if (loading) loading.classList.remove('active');
+                }
+            }
+            
+            filterBooksList(books) {
+                const searchTerm = document.getElementById('searchBooks')?.value.toLowerCase() || '';
+                const categoryFilter = document.getElementById('filterCategory')?.value || '';
+                const levelFilter = document.getElementById('filterLevel')?.value || '';
+                const priceFilter = document.getElementById('filterPrice')?.value || '';
+                const discountOnly = document.getElementById('filterDiscount')?.checked || false;
+                const newOnly = document.getElementById('filterNew')?.checked || false;
+                const sortBy = document.getElementById('sortBooks')?.value || 'newest';
+                
+                let filteredBooks = books.filter(book => {
+                    // البحث النصي
+                    const matchesSearch = searchTerm === '' || 
+                        book.title.toLowerCase().includes(searchTerm) || 
+                        book.description.toLowerCase().includes(searchTerm) ||
+                        book.author.toLowerCase().includes(searchTerm);
+                    
+                    // التصنيف
+                    const matchesCategory = !categoryFilter || book.category === categoryFilter;
+                    
+                    // المستوى
+                    const matchesLevel = !levelFilter || book.level === levelFilter;
+                    
+                    // السعر
+                    let matchesPrice = true;
+                    if (priceFilter) {
+                        const [min, max] = priceFilter.split('-');
+                        if (max === '+') {
+                            matchesPrice = book.price >= parseInt(min);
+                        } else {
+                            matchesPrice = book.price >= parseInt(min) && book.price <= parseInt(max);
+                        }
+                    }
+                    
+                    // الخصومات فقط
+                    const matchesDiscount = !discountOnly || book.discount > 0;
+                    
+                    // الجديد فقط
+                    const matchesNew = !newOnly || book.isNew;
+                    
+                    return matchesSearch && matchesCategory && matchesLevel && matchesPrice && matchesDiscount && matchesNew;
+                });
+                
+                // الترتيب
+                switch(sortBy) {
+                    case 'newest':
+                        filteredBooks.sort((a, b) => b.id - a.id);
+                        break;
+                    case 'oldest':
+                        filteredBooks.sort((a, b) => a.id - b.id);
+                        break;
+                    case 'price-low':
+                        filteredBooks.sort((a, b) => a.price - b.price);
+                        break;
+                    case 'price-high':
+                        filteredBooks.sort((a, b) => b.price - a.price);
+                        break;
+                    case 'popular':
+                        filteredBooks.sort((a, b) => b.sold - a.sold);
+                        break;
+                }
+                
+                return filteredBooks;
+            }
+            
+            paginateBooks(books, page) {
+                const startIndex = (page - 1) * this.booksPerPage;
+                const endIndex = startIndex + this.booksPerPage;
+                const totalPages = Math.ceil(books.length / this.booksPerPage);
+                
+                return {
+                    books: books.slice(startIndex, endIndex),
+                    currentPage: page,
+                    totalPages: totalPages
+                };
+            }
+            
+            renderPagination(totalPages) {
+                const paginationContainer = document.getElementById('pagination');
+                if (!paginationContainer) return;
+                
+                paginationContainer.innerHTML = '';
+                
+                if (totalPages <= 1) return;
+                
+                // زر السابق
+                const prevButton = document.createElement('li');
+                prevButton.className = `page-item ${this.currentPage === 1 ? 'disabled' : ''}`;
+                prevButton.innerHTML = `
+                    <a class="page-link" href="#" aria-label="السابق" data-page="${this.currentPage - 1}">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                `;
+                paginationContainer.appendChild(prevButton);
+                
+                // أرقام الصفحات
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageItem = document.createElement('li');
+                    pageItem.className = `page-item ${i === this.currentPage ? 'active' : ''}`;
+                    pageItem.innerHTML = `<a class="page-link" href="#" data-page="${i}">${i}</a>`;
+                    paginationContainer.appendChild(pageItem);
+                }
+                
+                // زر التالي
+                const nextButton = document.createElement('li');
+                nextButton.className = `page-item ${this.currentPage === totalPages ? 'disabled' : ''}`;
+                nextButton.innerHTML = `
+                    <a class="page-link" href="#" aria-label="التالي" data-page="${this.currentPage + 1}">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                `;
+                paginationContainer.appendChild(nextButton);
+                
+                // إضافة مستمعي الأحداث
+                paginationContainer.querySelectorAll('.page-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const pageNum = parseInt(link.getAttribute('data-page'));
+                        if (pageNum && pageNum !== this.currentPage) {
+                            this.currentPage = pageNum;
+                            this.renderAllBooks();
+                        }
+                    });
+                });
+            }
+            
+            createBookCard(book) {
+                const discountedPrice = book.discount > 0 ? 
+                    book.price * (1 - book.discount/100) : book.price;
+                
+                // تحديد لون البادج بناء على التصنيف
+                let badgeClass = 'scholar-badge';
+                if (book.category === 'نساء') badgeClass = 'scholar-badge women-badge';
+                if (book.category === 'قرآن') badgeClass = 'scholar-badge quran-badge';
+                if (book.category === 'حديث') badgeClass = 'scholar-badge hadith-badge';
+                if (book.category === 'سيرة') badgeClass = 'scholar-badge history-badge';
+                
+                // تحديد لون بادج المستوى
+                let levelBadgeClass = 'bg-secondary';
+                if (book.level === 'مبتدئ') levelBadgeClass = 'bg-success';
+                if (book.level === 'متوسط') levelBadgeClass = 'bg-primary';
+                if (book.level === 'متقدم') levelBadgeClass = 'bg-purple';
+                if (book.level === 'عالم') levelBadgeClass = 'bg-warning';
+                
+                return `
+                    <div class="col-md-6 col-lg-4 col-xl-3" data-book-id="${book.id}">
+                        <div class="book-card">
+                            ${book.discount > 0 ? `<span class="discount-badge">خصم ${book.discount}%</span>` : ''}
+                            ${book.isNew ? `<span class="new-badge">جديد</span>` : ''}
+                            <img src="${book.image}" class="card-img-top" alt="${book.title}">
+                            <div class="card-body">
+                                <h5 class="card-title">${book.title}</h5>
+                                <p class="card-text text-muted">${book.description.substring(0, 60)}...</p>
+                                <div class="mb-2">
+                                    <span class="${badgeClass}">${book.author}</span>
+                                    <span class="badge bg-secondary">${book.category}</span>
+                                    <span class="badge ${levelBadgeClass}">${book.level}</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price-tag">${discountedPrice.toFixed(2)}</span>
+                                    ${book.discount > 0 ? 
+                                        `<span class="text-decoration-line-through text-muted">${book.price} ج.م</span>` : 
+                                        ''
+                                    }
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-primary w-100 mb-2 view-book" data-book-id="${book.id}">
+                                        التفاصيل والشراء
+                                    </button>
+                                    <button class="btn btn-outline-secondary w-100 add-to-cart" data-book-id="${book.id}">
+                                        <i class="fas fa-cart-plus me-2"></i>أضف إلى السلة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            attachBookEventListeners() {
+                // أزرار عرض تفاصيل الكتاب
+                document.querySelectorAll('.view-book').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const bookId = parseInt(button.getAttribute('data-book-id'));
+                        this.showBookDetails(bookId);
+                    });
+                });
+                
+                // أزرار إضافة إلى السلة
+                document.querySelectorAll('.add-to-cart').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const bookId = parseInt(button.getAttribute('data-book-id'));
+                        this.addToCart(bookId);
+                    });
+                });
+            }
+            
+            async showBookDetails(bookId) {
+                try {
+                    const books = await this.db.getAllBooks();
+                    const book = books.find(b => b.id === bookId);
+                    
+                    if (!book) {
+                        this.showToast('الكتاب غير موجود', 'error');
+                        return;
+                    }
+                    
+                    const discountedPrice = book.discount > 0 ? 
+                        book.price * (1 - book.discount/100) : book.price;
+                    
+                    const modalContent = `
+                        <div class="row">
+                            <div class="col-md-4">
+                                <img src="${book.image}" class="img-fluid rounded" alt="${book.title}">
+                            </div>
+                            <div class="col-md-8">
+                                <h5>وصف الكتاب</h5>
+                                <p>${book.description}</p>
+                                
+                                <div class="mb-3">
+                                    <span class="badge ${book.category === 'نساء' ? 'women-badge' : 'scholar-badge'}">${book.author}</span>
+                                    <span class="badge bg-secondary">${book.category}</span>
+                                    <span class="badge ${book.level === 'مبتدئ' ? 'bg-success' : book.level === 'متوسط' ? 'bg-primary' : book.level === 'متقدم' ? 'bg-purple' : 'bg-warning'}">${book.level}</span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <p><strong>الكمية المتاحة:</strong> ${book.stock} نسخة</p>
+                                    <p><strong>تم بيع:</strong> ${book.sold} نسخة</p>
+                                    <p><strong>التقييم:</strong> ${book.rating} ★</p>
+                                </div>
+                                
+                                ${book.video ? `
+                                <div class="mb-3">
+                                    <h5>شروحات الكتاب</h5>
+                                    <div class="video-container">
+                                        <iframe src="${book.video}" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                                ` : ''}
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h4 class="price-tag">${discountedPrice.toFixed(2)}</h4>
+                                        ${book.discount > 0 ? 
+                                            `<span class="text-decoration-line-through text-muted">${book.price} ج.م</span>
+                                             <span class="badge bg-success">وفر ${book.discount}%</span>` : 
+                                            ''
+                                        }
+                                    </div>
+                                    <div>
+                                        <span class="badge ${book.stock > 0 ? 'bg-success' : 'bg-danger'}">${book.stock > 0 ? 'متوفر' : 'نفذت الكمية'}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <button class="btn btn-primary w-100 mb-2" onclick="libraryManager.addToCart(${book.id}); $('#bookDetailModal').modal('hide');" ${book.stock <= 0 ? 'disabled' : ''}>
+                                        <i class="fas fa-cart-plus me-2"></i>أضف إلى سلة الشراء
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('bookDetailTitle').textContent = `${book.title} - ${book.author}`;
+                    document.getElementById('bookDetailContent').innerHTML = modalContent;
+                    
+                    // عرض النافذة
+                    const modal = new bootstrap.Modal(document.getElementById('bookDetailModal'));
+                    modal.show();
+                } catch (error) {
+                    console.error('خطأ في عرض تفاصيل الكتاب:', error);
+                    this.showToast('حدث خطأ في عرض تفاصيل الكتاب', 'error');
+                }
+            }
+            
+            loadCart() {
+                const savedCart = localStorage.getItem('cart');
+                if (savedCart) {
+                    this.cart = JSON.parse(savedCart);
+                }
+            }
+            
+            saveCart() {
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+            }
+            
+            async addToCart(bookId) {
+                try {
+                    const books = await this.db.getAllBooks();
+                    const book = books.find(b => b.id === bookId);
+                    
+                    if (!book) {
+                        this.showToast('الكتاب غير موجود', 'error');
+                        return;
+                    }
+                    
+                    if (book.stock <= 0) {
+                        this.showToast(`عذرًا، الكتاب "${book.title}" غير متوفر في المخزون حاليًا`, 'warning');
+                        return;
+                    }
+                    
+                    const existingItem = this.cart.find(item => item.id === bookId);
+                    
+                    if (existingItem) {
+                        if (existingItem.quantity >= book.stock) {
+                            this.showToast(`عذرًا، لا يمكن إضافة المزيد من النسخ. الكمية المتاحة: ${book.stock}`, 'warning');
+                            return;
+                        }
+                        existingItem.quantity += 1;
+                    } else {
+                        const discountedPrice = book.discount > 0 ? 
+                            book.price * (1 - book.discount/100) : book.price;
+                            
+                        this.cart.push({
+                            id: book.id,
+                            title: book.title,
+                            price: discountedPrice,
+                            quantity: 1,
+                            author: book.author,
+                            category: book.category
+                        });
+                    }
+                    
+                    this.saveCart();
+                    this.updateCartDisplay();
+                    
+                    this.showToast(`تمت إضافة "${book.title}" إلى سلة الشراء`, 'success');
+                } catch (error) {
+                    console.error('خطأ في إضافة الكتاب إلى السلة:', error);
+                    this.showToast('حدث خطأ في إضافة الكتاب إلى السلة', 'error');
+                }
+            }
+            
+            updateCartDisplay() {
+                // تحديث العداد
+                const totalItems = this.cart.reduce((sum, item) => sum + item.quantity, 0);
+                const cartCountElement = document.getElementById('cartCount');
+                if (cartCountElement) {
+                    cartCountElement.textContent = totalItems;
+                }
+            }
+            
+            async updateStatistics() {
+                try {
+                    const stats = await this.db.getStatistics();
+                    
+                    // تحديث العرض
+                    document.getElementById('totalBooksCount')?.textContent = stats.totalBooks;
+                    document.getElementById('totalScholarsCount')?.textContent = Math.floor(stats.totalBooks / 8); // تقدير عدد العلماء
+                    document.getElementById('totalSalesCount')?.textContent = stats.totalOrders;
+                    document.getElementById('totalDiscounts')?.textContent = stats.totalDiscounts;
+                    
+                    // تحديث عدد الكتب في كل تصنيف
+                    const books = await this.db.getAllBooks();
+                    const aqeedaCount = books.filter(b => b.category === 'عقيدة').length;
+                    const fiqhCount = books.filter(b => b.category === 'فقه').length;
+                    const womenCount = books.filter(b => b.category === 'نساء').length;
+                    const quranCount = books.filter(b => b.category === 'قرآن' || b.category === 'تفسير').length;
+                    
+                    document.getElementById('aqeedaCount')?.textContent = `${aqeedaCount} كتاب`;
+                    document.getElementById('fiqhCount')?.textContent = `${fiqhCount} كتاب`;
+                    document.getElementById('womenCount')?.textContent = `${womenCount} كتاب`;
+                    document.getElementById('quranCount')?.textContent = `${quranCount} كتاب`;
+                } catch (error) {
+                    console.error('خطأ في تحديث الإحصائيات:', error);
+                }
+            }
+            
+            updateStatisticsDisplay() {
+                this.updateStatistics();
+            }
+            
+            showToast(message, type = 'success') {
+                const toastContainer = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
+                
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.id = toastId;
+                toast.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'exclamation-triangle'}"></i>
+                    <div>
+                        <strong>${type === 'success' ? 'نجاح' : type === 'error' ? 'خطأ' : 'تحذير'}</strong>
+                        <p class="mb-0">${message}</p>
+                    </div>
+                `;
+                
+                toastContainer.appendChild(toast);
+                
+                // إزالة الإشعار بعد 5 ثوانٍ
+                setTimeout(() => {
+                    toast.remove();
+                }, 5000);
+            }
+            
+            incrementIstighfar() {
+                this.istighfarCounter++;
+                this.updateIstighfarDisplay();
+                
+                // تأثير بصري
+                const btn = document.getElementById('istighfarBtn');
+                if (btn) {
+                    btn.classList.add('btn-success');
+                    setTimeout(() => {
+                        btn.classList.remove('btn-success');
+                        btn.classList.add('btn-primary');
+                    }, 300);
+                }
+            }
+            
+            updateIstighfarDisplay() {
+                const countElement = document.getElementById('istighfarCount');
+                const percentageElement = document.getElementById('discountPercentage');
+                const progressBar = document.getElementById('discountProgress');
+                const applyBtn = document.getElementById('applyDiscount');
+                const donateBtn = document.getElementById('donateDiscount');
+                
+                if (!countElement || !percentageElement || !progressBar) return;
+                
+                countElement.textContent = this.istighfarCounter;
+                
+                // حساب الخصم
+                let discount = Math.floor(this.istighfarCounter / 100);
+                if (discount > 5) discount = 5;
+                
+                percentageElement.textContent = discount + '%';
+                
+                // تحديث شريط التقدم
+                const progressWidth = (discount / 5) * 100;
+                progressBar.style.width = progressWidth + '%';
+                progressBar.textContent = discount + '%';
+                
+                // تفعيل/تعطيل الأزرار
+                if (applyBtn) applyBtn.disabled = discount === 0;
+                if (donateBtn) donateBtn.disabled = discount === 0;
+                
+                // حفظ الخصم
+                this.currentDiscount = discount;
+            }
+            
+            // المزيد من الدوال...
+        }
+
+        // ========== بدء التطبيق ==========
+        let libraryManager;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            libraryManager = new LibraryManager();
+        });
+
+        // جعل المدير متاحًا عالميًا للوظائف التي تستدعي من النصوص
+        window.libraryManager = libraryManager;
+        // Base API URL
+const API_URL = 'http://localhost:5000/api';
+
+// Authentication functions
+class API {
+    constructor() {
+        this.token = localStorage.getItem('token');
+    }
+
+    setToken(token) {
+        this.token = token;
+        localStorage.setItem('token', token);
+    }
+
+    removeToken() {
+        this.token = null;
+        localStorage.removeItem('token');
+    }
+
+    async request(endpoint, options = {}) {
+        const url = `${API_URL}${endpoint}`;
+        
+        const headers = {
+            'Content-Type': 'application/json',
+            ...options.headers
+        };
+
+        if (this.token) {
+            headers['Authorization'] = `Bearer ${this.token}`;
+        }
+
+        const config = {
+            ...options,
+            headers
+        };
+
+        try {
+            const response = await fetch(url, config);
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'حدث خطأ في الاتصال بالسيرفر');
+            }
+
+            return data;
+        } catch (error) {
+            console.error('API Request Error:', error);
+            throw error;
+        }
+    }
+
+    // Auth endpoints
+    async register(userData) {
+        return this.request('/auth/register', {
+            method: 'POST',
+            body: JSON.stringify(userData)
+        });
+    }
+
+    async login(credentials) {
+        const data = await this.request('/auth/login', {
+            method: 'POST',
+            body: JSON.stringify(credentials)
+        });
+        
+        if (data.token) {
+            this.setToken(data.token);
+        }
+        
+        return data;
+    }
+
+    async logout() {
+        this.removeToken();
+    }
+
+    async verifyToken() {
+        if (!this.token) return null;
+        
+        try {
+            return await this.request('/auth/verify-token', {
+                method: 'POST'
+            });
+        } catch {
+            this.removeToken();
+            return null;
+        }
+    }
+
+    // Book endpoints
+    async getBooks(params = {}) {
+        const queryString = new URLSearchParams(params).toString();
+        return this.request(`/books?${queryString}`);
+    }
+
+    async getBookById(id) {
+        return this.request(`/books/${id}`);
+    }
+
+    async getFeaturedBooks() {
+        return this.request('/books/featured');
+    }
+
+    // Order endpoints
+    async createOrder(orderData) {
+        return this.request('/orders', {
+            method: 'POST',
+            body: JSON.stringify(orderData)
+        });
+    }
+
+    async getMyOrders(params = {}) {
+        const queryString = new URLSearchParams(params).toString();
+        return this.request(`/orders/my-orders?${queryString}`);
+    }
+
+    // User endpoints
+    async getProfile() {
+        return this.request('/users/profile');
+    }
+
+    async updateProfile(userData) {
+        return this.request('/users/profile', {
+            method: 'PUT',
+            body: JSON.stringify(userData)
+        });
+    }
+
+    async updateStudentProgress(progress) {
+        return this.request('/users/student-progress', {
+            method: 'PUT',
+            body: JSON.stringify(progress)
+        });
+    }
+
+    async registerAsHafiz(certificateData) {
+        return this.request('/users/register-hafiz', {
+            method: 'POST',
+            body: JSON.stringify(certificateData)
+        });
+    }
+
+    // Category endpoints
+    async getCategories() {
+        return this.request('/categories');
+    }
+
+    // Statistics endpoints
+    async getDashboardStats() {
+        return this.request('/statistics/dashboard');
+    }
+
+    async getUserStats() {
+        return this.request('/users/statistics');
+    }
+}
+
+// Create global API instance
+window.api = new API();
+    </script>
+</body>
+</html>
